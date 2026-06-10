@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State Details</title>
+  <link rel="stylesheet" href="hack.css">
+</head>
+
+<body>
+    
+<button onclick="history.back()">⬅ Back</button>
+<div class="box" id="content"></div>
+
+<script>
+let data = {
+
+andhrapradesh: `
+Culture: Kuchipudi Dance
+<br> Handloom: Pochampally Sarees
+<br> Tribal Community: Chenchu
+<br> Festival: Ugadi
+<br> Famous Food: Pulihora
+<div class="images">
+    <div class="img-box">
+      <img src="ugadi.jpg" class="state-img" >
+      <p>Ugadi</p>
+    </div>
+    <div class="img-box">
+        <img src="kalamkari.jpg" class="state-img">
+        <p>kalamkari saree</p>
+    </div>
+    <div class="img-box">
+       <img src="kuchipudi.jpg" class="state-img" >
+       <p>kuchipudi dance</p>
+    </div>
+    
+</div>
+`,
+
+arunachalpradesh: `
+Culture: Losar Festival
+<br> Handloom: Adi Weaving
+<br> Tribal Community: Apatani
+<br> Festival: Solung
+<br> Famous Food: Thukpa
+<div class="images">
+    <div class="img-box">
+      <img src="so.jpg" class="state-img" >
+      <p>Solung</p>
+    </div>
+    <div class="img-box">
+        <img src="adi.jpg" class="state-img">
+        <p>Adi weaving</p>
+    </div>
+    <div class="img-box">
+       <img src="lo.jpg" class="state-img" >
+       <p>Losar</p>
+    </div>
+    
+</div>
+`,
+
+assam: `
+Culture: Bihu Dance
+<br> Handloom: Muga Silk
+<br> Tribal Community: Bodo
+<br> Festival: Rongali Bihu
+<br> Famous Food: Assam Laksa
+<div class="images">
+     <div class="img-box">
+       <img src="bihu.jpg" class="state-img" >
+       <p>Bihu Festival</p>
+    </div>
+    <div class="img-box">
+        <img src="ass.jpg" class="state-img">
+        <p>Muga silk</p>
+    </div>
+    <div class="img-box">
+      <img src="bi.jpg" class="state-img" >
+      <p>Bihu</p>
+    </div>
+   
+    
+</div>
+`,
+
+bihar: `
+Culture: Madhubani Art
+<br> Handloom: Bhagalpuri Silk
+<br> Tribal Community: Santhal
+<br> Festival: Chhath Puja
+<br> Famous Food: Litti Chokha
+<div class="images">
+     <div class="img-box">
+       <img src="ch.jpg" class="state-img" >
+       <p>Chhath Puja</p>
+    </div>
+    <div class="img-box">
+        <img src="bha.jpg" class="state-img">
+        <p>Bhagalpuri silk</p>
+    </div>
+    <div class="img-box">
+      <img src="ma.jpg" class="state-img" >
+      <p>Madhubhani Art</p>
+    </div>
+   
+</div>
+`,
+
+chhattisgarh: `
+Culture: Panthi Dance
+<br> Handloom: Kosa Silk
+<br> Tribal Community: Gond
+<br> Festival: Bastar Dussehra
+<br> Famous Food: Chila
+<div class="images">
+     <div class="img-box">
+       <img src="du.jpg" class="state-img" >
+       <p>Bastar Dussehra</p>
+    </div>
+    <div class="img-box">
+        <img src="ko.jpg" class="state-img">
+        <p>Kosa silk</p>
+    </div>
+    <div class="img-box">
+      <img src="da.jpg" class="state-img" >
+      <p>Panthi Dance</p>
+    </div>
+   
+</div>
+`,
+
+goa: `
+Culture: Shigmo Dance
+<br> Handloom: Kunbi Weaving
+<br> Tribal Community: Velip
+<br> Festival: Carnival
+<br> Famous Food: Fish Curry Rice
+<div class="images">
+     <div class="img-box">
+       <img src="c.jpg" class="state-img" >
+       <p>Carnival</p>
+    </div>
+    <div class="img-box">
+        <img src="h.jpg" class="state-img">
+        <p>Kunbi Weaving</p>
+    </div>
+    <div class="img-box">
+      <img src="d.jpg" class="state-img" >
+      <p>Shigmo Dance</p>
+    </div>
+   
+</div>
+`,
+
+gujarat: `
+Culture: Garba
+<br> Handloom: Patola Silk
+<br> Tribal Community: Rabari
+<br> Festival: Navratri
+<br> Famous Food: Dhokla
+`,
+
+haryana: `
+Culture: Phag Dance
+<br> Handloom: Panipat Textiles
+<br> Tribal Community: Bhil
+<br> Festival: Teej
+<br> Famous Food: Bajra Khichdi
+`,
+
+himachalpradesh: `
+Culture: Nati Dance
+<br> Handloom: Kullu Shawls
+<br> Tribal Community: Gaddi
+<br> Festival: Kullu Dussehra
+<br> Famous Food: Dham
+`,
+
+jharkhand: `
+Culture: Karma Dance
+<br> Handloom: Tasar Silk
+<br> Tribal Community: Munda
+<br> Festival: Sarhul
+<br> Famous Food: Dhuska
+`,
+
+karnataka: `
+Culture: Yakshagana
+<br> Handloom: Mysore Silk
+<br> Tribal Community: Soliga
+<br> Festival: Mysuru Dasara
+<br> Famous Food: Bisi Bele Bath
+`,
+
+kerala: `
+Culture: Kathakali
+<br> Handloom: Kasavu Sarees
+<br> Tribal Community: Kurichiya
+<br> Festival: Onam
+<br> Famous Food: Sadya
+`,
+
+madhyapradesh: `
+Culture: Rai Dance
+<br> Handloom: Chanderi Silk
+<br> Tribal Community: Bhil
+<br> Festival: Khajuraho Festival
+<br> Famous Food: Poha
+`,
+
+maharashtra: `
+Culture: Lavani
+<br> Handloom: Paithani Sarees
+<br> Tribal Community: Warli
+<br> Festival: Ganesh Chaturthi
+<br> Famous Food: Puran Poli
+`,
+
+manipur: `
+Culture: Ras Leela
+<br> Handloom: Manipuri Weaving
+<br> Tribal Community: Tangkhul
+<br> Festival: Yaoshang
+<br> Famous Food: Eromba
+`,
+
+meghalaya: `
+Culture: Wangala Dance
+<br> Handloom: Khasi Weaving
+<br> Tribal Community: Khasi
+<br> Festival: Wangala
+<br> Famous Food: Jadoh
+`,
+
+mizoram: `
+Culture: Cheraw Dance
+<br> Handloom: Puan Cloth
+<br> Tribal Community: Mizo
+<br> Festival: Chapchar Kut
+<br> Famous Food: Bai
+`,
+
+nagaland: `
+Culture: Naga Folk Traditions
+<br> Handloom: Naga Shawls
+<br> Tribal Community: Angami
+<br> Festival: Hornbill Festival
+<br> Famous Food: Smoked Pork
+`,
+
+odisha: `
+Culture: Odissi Dance
+<br> Handloom: Sambalpuri Sarees
+<br> Tribal Community: Kondh
+<br> Festival: Rath Yatra
+<br> Famous Food: Dalma
+`,
+
+punjab: `
+Culture: Bhangra
+<br> Handloom: Phulkari
+<br> Tribal Community: Sansi
+<br> Festival: Baisakhi
+<br> Famous Food: Makki di Roti & Sarson da Saag
+`,
+
+rajasthan: `
+Culture: Ghoomar
+<br> Handloom: Kota Doria
+<br> Tribal Community: Bhil
+<br> Festival: Desert Festival
+<br> Famous Food: Dal Baati Churma
+`,
+
+sikkim: `
+Culture: Lepcha Traditions
+<br> Handloom: Lepcha Weaving
+<br> Tribal Community: Lepcha
+<br> Festival: Pang Lhabsol
+<br> Famous Food: Momos
+`,
+
+tamilnadu: `
+Culture: Bharatanatyam
+<br> Handloom: Kanchipuram Silk
+<br> Tribal Community: Toda
+<br> Festival: Pongal
+<br> Famous Food: Dosa
+<div class="images">
+    <div class="img-box">
+       <img src="bharatanatyam.jpg" class="state-img" >
+       <p>Pongal</p>
+     </div>
+    <div class="img-box">
+       <img src="kanchipuram.jpg" class="state-img" >
+       <p>kanchipuram silk</p>
+    </div>
+    <div class="img-box">
+      <img src="bharat.jpg" class="state-img" >
+      <p>bharatanatyam</p>
+    </div>
+</div>
+
+`,
+
+telangana: `
+Culture: Bathukamma
+<br> Handloom: Gadwal Sarees
+<br> Tribal Community: Lambada
+<br> Festival: Bathukamma
+<br> Famous Food: Hyderabadi Biryani
+`,
+
+tripura: `
+Culture: Hojagiri Dance
+<br> Handloom: Risa Cloth
+<br> Tribal Community: Tripuri
+<br> Festival: Kharchi Puja
+<br> Famous Food: Mui Borok
+`,
+
+uttarpradesh: `
+Culture: Kathak
+<br> Handloom: Banarasi Silk
+<br> Tribal Community: Tharu
+<br> Festival: Kumbh Mela
+<br> Famous Food: Tunday Kebab
+`,
+
+uttarakhand: `
+Culture: Jhora Dance
+<br> Handloom: Pashmina Wool
+<br> Tribal Community: Bhotia
+<br> Festival: Nanda Devi Raj Jat
+<br> Famous Food: Kafuli
+`,
+
+westbengal: `
+Culture: Durga Puja
+<br> Handloom: Baluchari Sarees
+<br> Tribal Community: Santhal
+<br> Festival: Durga Puja
+<br> Famous Food: Rasgulla
+`
+};
+
+let params = new URLSearchParams(window.location.search);
+let state = params.get("name");
+
+if(state && data[state]){
+   let title = state.charAt(0).toUpperCase() + state.slice(1);
+
+document.getElementById("content").innerHTML =
+"<h1>" + title + "</h1>" +
+data[state];
+}
+else{
+    document.getElementById("content").innerHTML =
+    "<h1>No State Selected</h1>";
+}
+
+
+
+
+
+
+</script>
+
+</body>
+</html>

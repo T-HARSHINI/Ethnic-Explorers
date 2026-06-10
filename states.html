@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>States</title>
+    <link rel="stylesheet" href="hack.css">
+</head>
+
+
+<body>
+
+
+
+<div class="container">
+
+<h1>Explore Indian States</h1>
+
+<input
+type="text"
+id="search"
+placeholder="Search State"
+onkeyup="searchState()">
+<p id="NoResult" style="display:none; color:white;">No state found</p>
+<br><br>
+
+<div class="map-container">
+
+    <img src="india-map.png" class="map" alt="India Map">
+
+    <button class="dot karnataka"
+    onclick="go('karnataka')"
+    title="Karnataka"></button>
+
+    <button class="dot kerala"
+    onclick="go('kerala')"
+    title="Kerala"></button>
+
+    <button class="dot tamilnadu"
+    onclick="go('tamilnadu')"
+    title="Tamil Nadu"></button>
+
+    <button class="dot andhra"
+    onclick="go('andhrapradesh')"
+    title="Andhra Pradesh"></button>
+
+    <button class="dot maharashtra"
+    onclick="go('maharashtra')"
+    title="Maharashtra"></button>
+
+</div>
+
+<br>
+
+<p>
+<i>
+Select a state below to explore its culture,
+handloom traditions and tribal heritage.
+</i>
+</p>
+
+<!-- KEEP ALL YOUR 28 STATE CARDS HERE -->
+
+
+
+<div class="card" onclick="go('andhrapradesh')">Andhra Pradesh</div>
+<div class="card" onclick="go('arunachalpradesh')">Arunachal Pradesh</div>
+<div class="card" onclick="go('assam')">Assam</div>
+<div class="card" onclick="go('bihar')">Bihar</div>
+<div class="card" onclick="go('chhattisgarh')">Chhattisgarh</div>
+<div class="card" onclick="go('goa')">Goa</div>
+<div class="card" onclick="go('gujarat')">Gujarat</div>
+<div class="card" onclick="go('haryana')">Haryana</div>
+<div class="card" onclick="go('himachalpradesh')">Himachal Pradesh</div>
+<div class="card" onclick="go('jharkhand')">Jharkhand</div>
+<div class="card" onclick="go('karnataka')">Karnataka</div>
+<div class="card" onclick="go('kerala')">Kerala</div>
+<div class="card" onclick="go('madhyapradesh')">Madhya Pradesh</div>
+<div class="card" onclick="go('maharashtra')">Maharashtra</div>
+<div class="card" onclick="go('manipur')">Manipur</div>
+<div class="card" onclick="go('meghalaya')">Meghalaya</div>
+<div class="card" onclick="go('mizoram')">Mizoram</div>
+<div class="card" onclick="go('nagaland')">Nagaland</div>
+<div class="card" onclick="go('odisha')">Odisha</div>
+<div class="card" onclick="go('punjab')">Punjab</div>
+<div class="card" onclick="go('rajasthan')">Rajasthan</div>
+<div class="card" onclick="go('sikkim')">Sikkim</div>
+<div class="card" onclick="go('tamilnadu')">Tamil Nadu</div>
+<div class="card" onclick="go('telangana')">Telangana</div>
+<div class="card" onclick="go('tripura')">Tripura</div>
+<div class="card" onclick="go('uttarpradesh')">Uttar Pradesh</div>
+<div class="card" onclick="go('uttarakhand')">Uttarakhand</div>
+<div class="card" onclick="go('westbengal')">West Bengal</div>
+
+</div>
+
+
+
+
+
+<script src="script.js"></script>
+
+<script>
+function go(state){
+    window.location.href = "state.html?name=" + state;
+}
+</script>
+
+</body>
+</html>
